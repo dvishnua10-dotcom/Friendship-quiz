@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Friendship Pop Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#FBF7EC;
+  --ink:#23233A;
+  --ink-soft:#5B5B72;
+  --red:#E8433D;
+  --red-dark:#C2302A;
+  --pink:#FF5FA2;
+  --blue:#3FA9F5;
+  --yellow:#FFC93C;
+  --green:#4CD787;
+  --desk:#ECE4D3;
+  --line:#DCD3BC;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color:var(--ink);
+}
+#app{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px 16px;
+  background-color:var(--desk);
+  background-image:radial-gradient(rgba(35,35,58,0.08) 1px, transparent 1.4px);
+  background-size:16px 16px;
+}
+.paper{
+  width:100%;
+  max-width:440px;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(to bottom, rgba(91,91,114,0.09) 0px, rgba(91,91,114,0.09) 1.5px, transparent 1.5px, transparent 28px);
+  border-radius:18px;
+  border:2.5px solid var(--ink);
+  padding:30px 26px 26px;
+  position:relative;
+  transform:rotate(-0.6deg);
+  box-shadow:0 22px 46px rgba(35,35,58,0.28);
+  animation:screenIn 0.28s ease-out both;
+}
+@keyframes screenIn{
+  from{opacity:0; transform:translateY(10px) rotate(-0.6deg);}
+  to{opacity:1; transform:translateY(0) rotate(-0.6deg);}
+}
+.eyebrow{
+  font-weight:800;
+  font-size:12.5px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 6px;
+}
+h1.title{
+  font-family:'Permanent Marker',cursive;
+  font-weight:400;
+  font-size:clamp(24px,7vw,30px);
+  line-height:1.18;
+  margin:0 0 10px;
+  color:var(--ink);
+}
+.subtitle{
+  font-size:15px;
+  color:var(--ink-soft);
+  font-weight:600;
+  line-height:1.5;
+  margin:0 0 22px;
+}
+.field{margin-bottom:16px;}
+.field label{
+  display:block;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+.input{
+  width:100%;
+  font-family:'Nunito',sans-serif;
+  font-weight:700;
+  font-size:16px;
+  padding:13px 14px;
+  border-radius:10px;
+  border:2.5px solid var(--ink);
+  background:#fff;
+  color:var(--ink);
+}
+.input::placeholder{color:#9C9CB0;font-weight:600;}
+.input:focus-visible,
+button:focus-visible,
+.option:focus-visible{
+  outline:3px solid var(--blue);
+  outline-offset:2px;
+}
+.error-text{
+  color:var(--red-dark);
+  font-weight:700;
+  font-size:13.5px;
+  margin:8px 0 0;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  font-size:16px;
+  padding:14px 18px;
+  border-radius:12px;
+  border:2.5px solid var(--ink);
+  background:var(--pink);
+  color:var(--ink);
+  cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink);
+  transition:transform 0.08s ease, box-shadow 0.08s ease;
+  margin-top:6px;
+}
+.btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink);}
+.btn-blue{background:var(--blue);}
+.btn-yellow{background:var(--yellow);}
+.btn-ghost{
+  background:transparent;
+  box-shadow:none;
+  border-color:transparent;
+  color:var(--ink-soft);
+  font-weight:700;
+  text-decoration:underline;
+  width:auto;
+  padding:8px 4px;
+}
+.btn-ghost:active{transform:none;}
+.back-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:14px;
+}
+.thread{display:block;margin:4px 0 22px;width:100%;height:22px;}
+.home-buttons{display:flex;flex-direction:column;gap:12px;}
+.home-btn{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:14px;
+  text-align:left;
+  padding:14px 16px;
+}
+.home-icon{font-size:26px;flex:0 0 auto;}
+.home-text{display:flex;flex-direction:column;gap:2px;}
+.home-label{font-weight:900;font-size:16px;}
+.home-sub{font-weight:600;font-size:12.5px;opacity:0.75;}
+.qmeta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.exit-link{
+  font-weight:700;
+  font-size:13px;
+  color:var(--ink-soft);
+  background:none;
+  border:none;
+  cursor:pointer;
+  text-decoration:underline;
+  padding:4px;
+}
+.qnum{
+  font-family:'Permanent Marker',cursive;
+  font-size:14px;
+  color:var(--ink-soft);
+  margin:0 0 10px;
+}
+.tally-row{display:flex;gap:6px;}
+.tmark{stroke:var(--line);stroke-width:3;stroke-linecap:round;transition:stroke 0.25s ease;}
+.tmark.filled{stroke:var(--ink);}
+.question-text{
+  font-weight:800;
+  font-size:20px;
+  line-height:1.35;
+  margin:2px 0 20px;
+}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:6px;}
+.option{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:2.5px solid var(--line);
+  background:#fff;
+  cursor:pointer;
+  text-align:left;
+  font-family:'Nunito',sans-serif;
+}
+.option:hover{border-color:var(--ink-soft);}
+.opt-badge{
+  flex:0 0 auto;
+  width:32px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2.5px solid var(--ink);
+  border-radius:48% 52% 51% 49% / 52% 48% 53% 47%;
+  font-family:'Permanent Marker',cursive;
+  font-size:14px;
+  color:var(--ink);
+}
+.opt-text{font-weight:700;font-size:15.5px;color:var(--ink);}
+.option.selected{border-color:var(--ink);background:rgba(255,95,162,0.14);}
+.option.selected .opt-badge{background:var(--ink);color:var(--paper);}
+.option.selected::after{
+  content:'';
+  position:absolute;
+  inset:-5px;
+  border:3px solid var(--ink);
+  border-radius:46% 54% 52% 48% / 55% 45% 55% 45%;
+  transform:rotate(-2deg) scale(0.75);
+  opacity:0;
+  pointer-events:none;
+  animation:circleIn 0.28s ease-out forwards;
+}
+@keyframes circleIn{to{transform:rotate(-2deg) scale(1);opacity:1;}}
+.code-chip{
+  border:2.5px dashed var(--ink);
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
+  margin:6px 0 18px;
+  background:#fff;
+}
+.code-label{
+  font-weight:800;
+  font-size:12px;
+  letter-spacing:1.5px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.code-value{
+  font-family:'Permanent Marker',cursive;
+  font-size:clamp(24px,8vw,32px);
+  letter-spacing:2px;
+  color:var(--ink);
+  word-break:break-all;
+}
+.stamp-wrap{display:flex;justify-content:center;margin:8px 0 20px;}
+.stamp{
+  border:4px solid var(--red);
+  border-radius:14px;
+  padding:16px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  color:var(--red);
+  background:rgba(232,67,61,0.06);
+  transform:rotate(-6deg);
+  animation:stampIn 0.55s cubic-bezier(.2,.8,.3,1.25) both;
+}
+@keyframes stampIn{
+  0%{transform:rotate(-6deg) scale(2.3);opacity:0;}
+  55%{transform:rotate(-6deg) scale(0.9);opacity:1;}
+  78%{transform:rotate(-6deg) scale(1.06);}
+  100%{transform:rotate(-6deg) scale(1);}
+}
+@media (prefers-reduced-motion:reduce){
+  .stamp,.paper,.option.selected::after{animation:none !important;}
+}
+.stamp-grade{font-family:'Permanent Marker',cursive;font-size:13px;letter-spacing:2px;}
+.stamp-pct{font-family:'Permanent Marker',cursive;font-size:clamp(38px,13vw,54px);line-height:1;}
+.stamp-title{font-family:'Permanent Marker',cursive;font-size:clamp(15px,4.6vw,19px);text-align:center;}
+.result-sub{text-align:center;font-weight:700;font-size:14.5px;color:var(--ink-soft);margin:0 0 22px;}
+.lb-title{
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0 0 10px;
+}
+.leaderboard{margin:0 0 4px;}
+.lb-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;}
+.lb-row:nth-child(odd){background:rgba(35,35,58,0.035);}
+.lb-row.lb-you{background:rgba(255,201,60,0.28);border:2px solid var(--ink);}
+.lb-rank{font-family:'Permanent Marker',cursive;font-size:13px;width:24px;color:var(--ink-soft);}
+.lb-name{flex:1;font-weight:800;font-size:14.5px;}
+.lb-score{font-weight:900;font-size:14.5px;}
+.stat-chip{text-align:center;font-weight:800;font-size:14px;color:var(--ink-soft);margin-bottom:14px;}
+.empty-state{text-align:center;padding:18px 10px;color:var(--ink-soft);font-weight:700;font-size:14.5px;line-height:1.6;}
+.loading-wrap{text-align:center;padding:30px 10px;}
+.loading-emoji{font-size:32px;display:inline-block;animation:bob 0.9s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.loading-text{margin-top:12px;font-weight:700;color:var(--ink-soft);}
+@media (max-width:420px){
+  .paper{padding:24px 18px 20px;}
+  .question-text{font-size:18px;}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+'use strict';
+
+var QUESTIONS = [
+  {self:"What's your comfort food when you're feeling down?", guess:"What's {name}'s comfort food when they're feeling down?", options:["Pizza \uD83C\uDF55","Ice cream \uD83C\uDF66","Mom's home cooking \uD83C\uDF72","Chips or candy \uD83C\uDF6B"]},
+  {self:"What's your biggest fear?", guess:"What's {name}'s biggest fear?", options:["Public speaking","Heights","Being alone","Failing at something big"]},
+  {self:"How do you feel most loved?", guess:"How does {name} feel most loved?", options:["Someone says it out loud","Someone spends time with me","Someone gives me a gift","Someone helps me out"]},
+  {self:"Pick a superpower you'd want.", guess:"Which superpower would {name} pick?", options:["Flying","Reading minds","Time travel","Turning invisible"]},
+  {self:"Your karaoke go-to is...", guess:"{name}'s karaoke go-to is...", options:["A pop banger","A sad breakup song","A 2000s throwback","I refuse to karaoke"]},
+  {self:"Are you more of a...", guess:"Is {name} more of a...", options:["Total introvert","Total extrovert","Depends on the day","Bit of both"]},
+  {self:"You're most productive...", guess:"{name} is most productive...", options:["Early morning","Late at night","Whenever coffee kicks in","There's no real pattern"]},
+  {self:"Your go-to coffee shop order:", guess:"{name}'s go-to coffee shop order:", options:["A basic latte","Tea, always tea","Something loaded with sugar","I don't do coffee shops"]},
+  {self:"A free day with zero plans means...", guess:"For {name}, a free day with zero plans means...", options:["Sleeping in, all day","Calling up friends","A movie marathon","Getting outside"]},
+  {self:"Your most-used emoji is...", guess:"{name}'s most-used emoji is...", options:["\uD83D\uDE02","\u2764\uFE0F","\uD83D\uDC80","\uD83D\uDE44"]},
+  {self:"Your guilty pleasure to watch is...", guess:"{name}'s guilty pleasure to watch is...", options:["Reality TV","Rom-coms","True crime","Anime or cartoons"]},
+  {self:"When you're stressed, you...", guess:"When {name}'s stressed, they...", options:["Talk it out with someone","Go quiet and think alone","Distract yourself completely","Move your body, walk it off"]},
+  {self:"Dream vacation:", guess:"{name}'s dream vacation:", options:["Beach, doing nothing","Mountains, doing everything","A big city to explore","My own couch, honestly"]},
+  {self:"Your #1 pet peeve:", guess:"{name}'s #1 pet peeve:", options:["People running late","Loud chewing","Being left on read","A messy space"]},
+  {self:"If you had to choose just one:", guess:"If {name} had to choose just one:", options:["Fame","Wealth","True love","Endless knowledge"]}
+];
+
+var GRADES = [
+  {min:90, letter:"A+", title:"Soulmate Status", emoji:"\uD83D\uDCAB"},
+  {min:75, letter:"A", title:"Ride or Die", emoji:"\uD83D\uDD25"},
+  {min:60, letter:"B", title:"Solid Bestie", emoji:"\uD83E\uDD1D"},
+  {min:40, letter:"C", title:"Getting There", emoji:"\uD83E\uDD14"},
+  {min:20, letter:"D", title:"Needs Some Studying", emoji:"\uD83D\uDCD6"},
+  {min:0, letter:"F", title:"Are You Even Friends??", emoji:"\uD83D\uDE2D"}
+];
+
+var THREAD_SVG = `<svg class="thread" viewBox="0 0 300 22" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0,11 C25,-2 50,24 75,11 C100,-2 125,24 150,11 C175,-2 200,24 225,11 C250,-2 275,24 300,11" fill="none" stroke="#FF5FA2" stroke-width="3" stroke-linecap="round"/>
+<path d="M0,14 C25,1 50,27 75,14 C100,1 125,27 150,14 C175,1 200,27 225,14 C250,1 275,27 300,14" fill="none" stroke="#3FA9F5" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+<path d="M0,8 C25,-5 50,21 75,8 C100,-5 125,21 150,8 C175,-5 200,21 225,8 C250,-5 275,21 300,8" fill="none" stroke="#FFC93C" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+<path d="M0,17 C25,4 50,30 75,17 C100,4 125,30 150,17 C175,4 200,30 225,17 C250,4 275,30 300,17" fill="none" stroke="#4CD787" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+</svg>`;
+
+var state = {
+  screen:'home',
+  creatorName:'', creatorAnswers:[],
+  guesserName:'', guesses:[],
+  qIndex:0,
+  code:'', quizData:null, pendingQuiz:null, saveFailed:false,
+  resultPct:0, resultMatches:0, myResultTs:null,
+  leaderboard:[],
+  errorMsg:'', loadingMessage:''
+};
+
+var advancing = false;
+var advanceTimer = null;
+
+function esc(str){
+  return String(str==null?'':str).replace(/[&<>"']/g, function(ch){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch];
+  });
+}
+function titleCase(str){
+  return String(str).trim().replace(/\s+/g,' ').split(' ').map(function(w){
+    return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  }).join(' ');
+}
+function getGrade(pct){
+  for(var i=0;i<GRADES.length;i++){ if(pct>=GRADES[i].min) return GRADES[i]; }
+  return GRADES[GRADES.length-1];
+}
+function makeCodeBase(name){
+  var first = String(name).trim().split(/\s+/)[0] || 'FRIEND';
+  var cleaned = first.toUpperCase().replace(/[^A-Z]/g,'');
+  return (cleaned || 'FRIEND').slice(0,10);
+}
+function makeCode(name){
+  return makeCodeBase(name) + (100 + Math.floor(Math.random()*900));
+}
+async function generateUniqueCode(name){
+  for(var i=0;i<5;i++){
+    var code = makeCode(name);
+    var existing = await getQuiz(code);
+    if(!existing) return code;
+  }
+  return makeCode(name) + Date.now().toString().slice(-3);
+}
+async function getQuiz(code){
+  try{
+    var res = await window.storage.get('quiz:'+code, true);
+    if(!res) return null;
+    return JSON.parse(res.value);
+  }catch(e){ return null; }
+}
+async function saveQuiz(code, data){
+  try{
+    var res = await window.storage.set('quiz:'+code, JSON.stringify(data), true);
+    return !!res;
+  }catch(e){ return false; }
+}
+async function getResults(code){
+  try{
+    var res = await window.storage.get('results:'+code, true);
+    if(!res) return [];
+    var parsed = JSON.parse(res.value);
+    return Array.isArray(parsed) ? parsed : [];
+  }catch(e){ return []; }
+}
+async function addResult(code, entry){
+  var list = await getResults(code);
+  list.push(entry);
+  try{ await window.storage.set('results:'+code, JSON.stringify(list), true); }catch(e){}
+  return list;
+}
+
+function renderTally(count){
+  var groups = '';
+  for(var g=0; g<3; g++){
+    var strokes = '';
+    for(var i=0;i<5;i++){
+      var idx = g*5+i;
+      var filled = idx < count;
+      if(i<4){
+        var x = 6+i*11;
+        strokes += `<line class="tmark${filled?' filled':''}" x1="${x}" y1="4" x2="${x}" y2="24"/>`;
+      } else {
+        strokes += `<line class="tmark${filled?' filled':''}" x1="2" y1="24" x2="46" y2="4"/>`;
+      }
+    }
+    groups += `<svg class="tally-group" viewBox="0 0 54 28" width="54" height="28">${strokes}</svg>`;
+  }
+  return `<div class="tally-row">${groups}</div>`;
+}
+
+function renderLeaderboardRows(list, myTs){
+  if(!list || !list.length){
+    return `<p class="empty-state">No one's taken this quiz yet.</p>`;
+  }
+  var rows = list.slice(0,8).map(function(entry,i){
+    var isYou = myTs!=null && entry.ts===myTs;
+    return `<div class="lb-row${isYou?' lb-you':''}">
+      <span class="lb-rank">#${i+1}</span>
+      <span class="lb-name">${esc(entry.name)}${isYou?' (You)':''}</span>
+      <span class="lb-score">${entry.score}%</span>
+    </div>`;
+  }).join('');
+  if(list.length>8){ rows += `<p class="empty-state">+ ${list.length-8} more</p>`; }
+  return rows;
+}
+
+function renderHome(){
+  return `<div class="paper">
+    <p class="eyebrow">Pop Quiz</p>
+    <h1 class="title">Friendship Quiz</h1>
+    <p class="subtitle">Answer 15 questions about yourself, then see if your friends really know you.</p>
+    ${THREAD_SVG}
+    <div class="home-buttons">
+      <button class="btn home-btn" data-action="go-create" type="button">
+        <span class="home-icon">\u270F\uFE0F</span>
+        <span class="home-text"><span class="home-label">Make My Quiz</span><span class="home-sub">Answer 15 questions about yourself</span></span>
+      </button>
+      <button class="btn btn-blue home-btn" data-action="go-take" type="button">
+        <span class="home-icon">\uD83C\uDFAF</span>
+        <span class="home-text"><span class="home-label">Take a Quiz</span><span class="home-sub">Guess a friend's answers</span></span>
+      </button>
+      <button class="btn btn-yellow home-btn" data-action="go-view" type="button">
+        <span class="home-icon">\uD83C\uDFC6</span>
+        <span class="home-text"><span class="home-label">Check My Results</span><span class="home-sub">See who's guessed your quiz</span></span>
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderCreateName(){
+  return `<div class="paper">
+    <p class="eyebrow">Step 1 of 2</p>
+    <h1 class="title">What's your name?</h1>
+    <p class="subtitle">Friends will see this when they open your quiz.</p>
+    <div class="field">
+      <label for="nameInput">Your name</label>
+      <input id="nameInput" class="input" type="text" placeholder="e.g. Jordan" maxlength="20" data-autofocus />
+      ${state.errorMsg ? `<p class="error-text">${esc(state.errorMsg)}</p>` : ''}
+    </div>
+    <button class="btn" data-action="create-start" type="button">Start the Quiz \u2192</button>
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">\u2190 Back home</button><span></span></div>
+  </div>`;
+}
+
+function renderCreateQuestions(){
+  var q = QUESTIONS[state.qIndex];
+  var chosen = state.creatorAnswers[state.qIndex];
+  var answeredCount = state.creatorAnswers.filter(function(a){return a!==undefined && a!==null;}).length;
+  var optionsHtml = q.options.map(function(opt,i){
+    return `<button class="option${chosen===i?' selected':''}" data-action="select-option" data-index="${i}" type="button">
+      <span class="opt-badge">${String.fromCharCode(65+i)}</span>
+      <span class="opt-text">${esc(opt)}</span>
+    </button>`;
+  }).join('');
+  return `<div class="paper">
+    <div class="qmeta">
+      <button class="exit-link" data-action="back-home" type="button">\u2715 Exit</button>
+      ${renderTally(answeredCount)}
+    </div>
+    <p class="qnum">Q${state.qIndex+1} of 15</p>
+    <p class="question-text">${esc(q.self)}</p>
+    <div class="options">${optionsHtml}</div>
+    ${state.qIndex>0 ? `<button class="btn-ghost" data-action="prev-question" type="button">\u2190 Back a question</button>` : ''}
+  </div>`;
+}
+
+function renderCreateDone(){
+  var body;
+  if(state.saveFailed){
+    body = `<p class="error-text" style="margin-bottom:14px;">Your quiz didn't save. Check your connection and try again.</p>
+    <button class="btn" data-action="retry-save" type="button">Try Saving Again</button>`;
+  } else {
+    body = `<div class="code-chip">
+      <div class="code-label">Your Code</div>
+      <div class="code-value">${esc(state.code)}</div>
+    </div>
+    <button class="btn" id="copyBtn" data-action="copy-code" type="button">Copy Code</button>`;
+  }
+  return `<div class="paper">
+    <p class="eyebrow">All Done</p>
+    <h1 class="title">Your Quiz Is Ready!</h1>
+    <p class="subtitle">${state.saveFailed ? "We had trouble saving it \u2014 give it another try." : "Share this code with your friends so they can guess your answers."}</p>
+    ${body}
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">Back to home</button><span></span></div>
+  </div>`;
+}
+
+function renderTakeCode(){
+  return `<div class="paper">
+    <p class="eyebrow">Take a Quiz</p>
+    <h1 class="title">Got a code?</h1>
+    <p class="subtitle">Enter your friend's quiz code below.</p>
+    <div class="field">
+      <label for="codeInput">Quiz code</label>
+      <input id="codeInput" class="input" type="text" placeholder="e.g. JORDAN193" maxlength="20" style="text-transform:uppercase" data-autofocus />
+      ${state.errorMsg ? `<p class="error-text">${esc(state.errorMsg)}</p>` : ''}
+    </div>
+    <button class="btn btn-blue" data-action="submit-code" type="button">Find Quiz \u2192</button>
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">\u2190 Back home</button><span></span></div>
+  </div>`;
+}
+
+function renderTakeIntro(){
+  var name = esc(state.quizData.name);
+  return `<div class="paper">
+    <p class="eyebrow">Ready?</p>
+    <h1 class="title">${name} made this quiz!</h1>
+    <p class="subtitle">Think you know them? Enter your name and guess their 15 answers.</p>
+    <div class="field">
+      <label for="guesserNameInput">Your name</label>
+      <input id="guesserNameInput" class="input" type="text" placeholder="e.g. Sam" maxlength="20" data-autofocus />
+      ${state.errorMsg ? `<p class="error-text">${esc(state.errorMsg)}</p>` : ''}
+    </div>
+    <button class="btn btn-blue" data-action="start-guessing" type="button">Start Guessing \u2192</button>
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">\u2190 Back home</button><span></span></div>
+  </div>`;
+}
+
+function renderTakeQuestions(){
+  var q = QUESTIONS[state.qIndex];
+  var chosen = state.guesses[state.qIndex];
+  var answeredCount = state.guesses.filter(function(a){return a!==undefined && a!==null;}).length;
+  var text = q.guess.replace('{name}', esc(state.quizData.name));
+  var optionsHtml = q.options.map(function(opt,i){
+    return `<button class="option${chosen===i?' selected':''}" data-action="select-option" data-index="${i}" type="button">
+      <span class="opt-badge">${String.fromCharCode(65+i)}</span>
+      <span class="opt-text">${esc(opt)}</span>
+    </button>`;
+  }).join('');
+  return `<div class="paper">
+    <div class="qmeta">
+      <button class="exit-link" data-action="back-home" type="button">\u2715 Exit</button>
+      ${renderTally(answeredCount)}
+    </div>
+    <p class="qnum">Q${state.qIndex+1} of 15</p>
+    <p class="question-text">${text}</p>
+    <div class="options">${optionsHtml}</div>
+    ${state.qIndex>0 ? `<button class="btn-ghost" data-action="prev-question" type="button">\u2190 Back a question</button>` : ''}
+  </div>`;
+}
+
+function renderTakeResults(){
+  var grade = getGrade(state.resultPct);
+  var name = esc(state.quizData.name);
+  return `<div class="paper">
+    <div class="stamp-wrap">
+      <div class="stamp">
+        <div class="stamp-grade">GRADE \u2022 ${grade.letter}</div>
+        <div class="stamp-pct">${state.resultPct}%</div>
+        <div class="stamp-title">${grade.title} ${grade.emoji}</div>
+      </div>
+    </div>
+    <p class="result-sub">You matched ${state.resultMatches} of 15 answers with ${name}.</p>
+    <p class="lb-title">\uD83C\uDFC6 Who Knows ${name} Best</p>
+    <div class="leaderboard">${renderLeaderboardRows(state.leaderboard, state.myResultTs)}</div>
+    <button class="btn" data-action="create-own" type="button" style="margin-top:18px;">Make Your Own Quiz \u2192</button>
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">Back to home</button><span></span></div>
+  </div>`;
+}
+
+function renderViewCode(){
+  return `<div class="paper">
+    <p class="eyebrow">Check Results</p>
+    <h1 class="title">See who's guessed?</h1>
+    <p class="subtitle">Enter the code from your own quiz.</p>
+    <div class="field">
+      <label for="viewCodeInput">Quiz code</label>
+      <input id="viewCodeInput" class="input" type="text" placeholder="e.g. JORDAN193" maxlength="20" style="text-transform:uppercase" data-autofocus />
+      ${state.errorMsg ? `<p class="error-text">${esc(state.errorMsg)}</p>` : ''}
+    </div>
+    <button class="btn btn-yellow" data-action="submit-view-code" type="button">View Leaderboard \u2192</button>
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">\u2190 Back home</button><span></span></div>
+  </div>`;
+}
+
+function renderViewResults(){
+  var name = esc(state.quizData.name);
+  var list = state.leaderboard || [];
+  var avg = list.length ? Math.round(list.reduce(function(s,e){return s+e.score;},0)/list.length) : null;
+  var body;
+  if(list.length){
+    body = `<div class="leaderboard">${renderLeaderboardRows(list, null)}</div>
+    <button class="btn" id="copyBtn" data-action="copy-code" type="button" style="margin-top:16px;">Copy Code Again</button>`;
+  } else {
+    body = `<div class="empty-state">No one's taken your quiz yet.<br/>Share your code to get friends guessing:<br/><strong>${esc(state.code)}</strong></div>
+    <button class="btn" id="copyBtn" data-action="copy-code" type="button" style="margin-top:8px;">Copy Code</button>`;
+  }
+  return `<div class="paper">
+    <p class="eyebrow">Your Quiz</p>
+    <h1 class="title">${name}'s Leaderboard</h1>
+    ${avg!==null ? `<p class="stat-chip">Average match so far: ${avg}%</p>` : ''}
+    ${body}
+    <div class="back-row"><button class="btn-ghost" data-action="back-home" type="button">Back to home</button><span></span></div>
+  </div>`;
+}
+
+function renderLoading(){
+  return `<div class="paper">
+    <div class="loading-wrap">
+      <span class="loading-emoji">\u270F\uFE0F</span>
+      <p class="loading-text">${esc(state.loadingMessage || 'One sec...')}</p>
+    </div>
+  </div>`;
+}
+
+var screens = {
+  home:renderHome,
+  create_name:renderCreateName,
+  create_questions:renderCreateQuestions,
+  create_done:renderCreateDone,
+  take_code:renderTakeCode,
+  take_intro:renderTakeIntro,
+  take_questions:renderTakeQuestions,
+  take_results:renderTakeResults,
+  view_code:renderViewCode,
+  view_results:renderViewResults,
+  loading:renderLoading
+};
+
+function render(){
+  var app = document.getElementById('app');
+  var fn = screens[state.screen] || renderHome;
+  app.innerHTML = fn();
+  afterRender();
+}
+
+function afterRender(){
+  var toFocus = document.querySelector('[data-autofocus]');
+  if(toFocus){ toFocus.focus(); }
+  var enterMap = {nameInput:'create-start', codeInput:'submit-code', viewCodeInput:'submit-view-code', guesserNameInput:'start-guessing'};
+  Object.keys(enterMap).forEach(function(id){
+    var inp = document.getElementById(id);
+    if(inp){
+      inp.addEventListener('keydown', function(e){
+        if(e.key==='Enter'){ e.preventDefault(); handleAction(enterMap[id], null); }
+      });
+    }
+  });
+}
+
+function goHome(){ state.errorMsg=''; state.screen='home'; render(); }
+
+function handleAction(action, el){
+  if(action !== 'select-option'){ clearTimeout(advanceTimer); advancing=false; }
+  switch(action){
+    case 'go-create':
+      state.errorMsg=''; state.screen='create_name'; render();
+      break;
+    case 'go-take':
+      state.errorMsg=''; state.screen='take_code'; render();
+      break;
+    case 'go-view':
+      state.errorMsg=''; state.screen='view_code'; render();
+      break;
+    case 'back-home':
+      goHome();
+      break;
+    case 'create-start': {
+      var v1 = (document.getElementById('nameInput')||{}).value || '';
+      var name1 = v1.trim();
+      if(!name1){ state.errorMsg='Enter your name to continue.'; render(); break; }
+      state.creatorName = titleCase(name1);
+      state.creatorAnswers = [];
+      state.qIndex = 0;
+      state.errorMsg = '';
+      state.screen = 'create_questions';
+      render();
+      break;
+    }
+    case 'select-option': {
+      if(advancing || !el) return;
+      var idx = parseInt(el.getAttribute('data-index'),10);
+      if(state.screen==='create_questions'){ state.creatorAnswers[state.qIndex]=idx; }
+      else if(state.screen==='take_questions'){ state.guesses[state.qIndex]=idx; }
+      advancing = true;
+      render();
+      advanceTimer = setTimeout(function(){
+        advancing = false;
+        if(state.screen==='create_questions'){
+          if(state.qIndex<14){ state.qIndex++; render(); } else { finalizeCreate(); }
+        } else if(state.screen==='take_questions'){
+          if(state.qIndex<14){ state.qIndex++; render(); } else { finalizeTake(); }
+        }
+      }, 500);
+      break;
+    }
+    case 'prev-question':
+      if(state.qIndex>0){ state.qIndex--; render(); }
+      break;
+    case 'copy-code':
+      copyCode();
+      break;
+    case 'retry-save':
+      retrySave();
+      break;
+    case 'create-own':
+      state.creatorName=''; state.creatorAnswers=[]; state.qIndex=0; state.code=''; state.saveFailed=false; state.errorMsg='';
+      state.screen='create_name';
+      render();
+      break;
+    case 'submit-code':
+      submitTakeCode();
+      break;
+    case 'submit-view-code':
+      submitViewCode();
+      break;
+    case 'start-guessing': {
+      var v2 = (document.getElementById('guesserNameInput')||{}).value || '';
+      var name2 = v2.trim();
+      if(!name2){ state.errorMsg='Enter your name to continue.'; render(); break; }
+      state.guesserName = titleCase(name2);
+      state.guesses = [];
+      state.qIndex = 0;
+      state.errorMsg = '';
+      state.screen = 'take_questions';
+      render();
+      break;
+    }
+    default:
+      break;
+  }
+}
+
+async function finalizeCreate(){
+  state.screen='loading'; state.loadingMessage='Saving your quiz...'; render();
+  var code = await generateUniqueCode(state.creatorName);
+  var quiz = {name:state.creatorName, answers:state.creatorAnswers.slice(), createdAt:Date.now()};
+  var ok = await saveQuiz(code, quiz);
+  state.code = code;
+  state.pendingQuiz = quiz;
+  state.saveFailed = !ok;
+  state.screen = 'create_done';
+  render();
+}
+
+async function retrySave(){
+  state.screen='loading'; state.loadingMessage='Saving your quiz...'; render();
+  var ok = await saveQuiz(state.code, state.pendingQuiz);
+  state.saveFailed = !ok;
+  state.screen='create_done';
+  render();
+}
+
+async function finalizeTake(){
+  state.screen='loading'; state.loadingMessage='Grading your answers...'; render();
+  var answers = state.quizData.answers;
+  var matches = 0;
+  for(var i=0;i<answers.length;i++){ if(state.guesses[i]===answers[i]) matches++; }
+  var pct = Math.round((matches/answers.length)*100);
+  var entry = {name:state.guesserName, score:pct, matched:matches, ts:Date.now()};
+  var list = await addResult(state.code, entry);
+  list.sort(function(a,b){ return (b.score-a.score) || (a.ts-b.ts); });
+  state.leaderboard = list;
+  state.resultPct = pct;
+  state.resultMatches = matches;
+  state.myResultTs = entry.ts;
+  state.screen = 'take_results';
+  render();
+}
+
+async function submitTakeCode(){
+  var v = (document.getElementById('codeInput')||{}).value || '';
+  var code = v.trim().toUpperCase().replace(/\s+/g,'');
+  if(!code){ state.errorMsg='Enter a code to continue.'; render(); return; }
+  state.screen='loading'; state.loadingMessage='Finding the quiz...'; render();
+  var quiz = await getQuiz(code);
+  if(!quiz){
+    state.screen='take_code';
+    state.errorMsg="We couldn't find a quiz with that code. Double-check it and try again.";
+    render();
+    return;
+  }
+  state.quizData = quiz;
+  state.code = code;
+  state.errorMsg='';
+  state.screen='take_intro';
+  render();
+}
+
+async function submitViewCode(){
+  var v = (document.getElementById('viewCodeInput')||{}).value || '';
+  var code = v.trim().toUpperCase().replace(/\s+/g,'');
+  if(!code){ state.errorMsg='Enter a code to continue.'; render(); return; }
+  state.screen='loading'; state.loadingMessage='Looking up your quiz...'; render();
+  var quiz = await getQuiz(code);
+  if(!quiz){
+    state.screen='view_code';
+    state.errorMsg="We couldn't find a quiz with that code. Double-check it and try again.";
+    render();
+    return;
+  }
+  var results = await getResults(code);
+  results.sort(function(a,b){ return (b.score-a.score) || (a.ts-b.ts); });
+  state.quizData = quiz;
+  state.code = code;
+  state.leaderboard = results;
+  state.errorMsg='';
+  state.screen='view_results';
+  render();
+}
+
+function copyCode(){
+  var code = state.code;
+  var btn = document.getElementById('copyBtn');
+  function done(ok){
+    if(btn){
+      var original = btn.textContent;
+      btn.textContent = ok ? 'Copied! \u2713' : 'Copy failed \u2014 select manually';
+      setTimeout(function(){ btn.textContent = original; }, 1600);
+    }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(function(){done(true);}).catch(function(){fallbackCopy(code,done);});
+  } else {
+    fallbackCopy(code, done);
+  }
+}
+function fallbackCopy(text, cb){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position='fixed';
+    ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    cb(ok);
+  }catch(e){ cb(false); }
+}
+
+document.getElementById('app').addEventListener('click', function(e){
+  var el = e.target.closest('[data-action]');
+  if(!el) return;
+  handleAction(el.getAttribute('data-action'), el);
+});
+
+render();
+
+})();
+</script>
+</body>
+</html>
